@@ -30,6 +30,8 @@ for path in source.rglob("*.java"):
         ("entity.setSecondsOnFire(8);", "entity.igniteForSeconds(8.0F);"),
         ("bolt.moveTo(impact.getX() + 0.5, impact.getY(), impact.getZ() + 0.5);",
          "bolt.setPos(impact.getX() + 0.5, impact.getY(), impact.getZ() + 0.5);"),
+        ("warden.moveTo(spot.x, spot.y, spot.z, player.getYRot(), 0.0F);",
+         "warden.snapTo(spot.x, spot.y, spot.z, player.getYRot(), 0.0F);"),
         ("source -> source.hasPermission(2)", "Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)"),
     )
     for old, new in replacements:
@@ -47,11 +49,6 @@ for path in source.rglob("*.java"):
         text = text.replace(
             "ParticleTypes.DRAGON_BREATH,",
             "PowerParticleOption.create(ParticleTypes.DRAGON_BREATH, 1.0F),",
-        )
-        text = re.sub(
-            r"SoundEvents[.]([A-Z0-9_]+)(?=,)",
-            lambda match: "SoundEvents." + match.group(1) + ".value()",
-            text,
         )
 
     if path.name in {"SilenceDataStore.java", "VaultStorage.java"}:
