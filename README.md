@@ -9,7 +9,7 @@ This repository is the home of the **Silences** mod source.
 - Fabric API **0.141.6+1.21.11**
 
 ## Source package
-Upload the generated `Silences-1.0.0-source.zip` archive to the repository root. The GitHub Actions workflow will extract the project folder and build it.
+The `Silences-1.0.0-source.zip` archive is now present in the repository root. The GitHub Actions workflow extracts the project folder and builds it.
 
 Expected archive layout:
 `Silences-1.0.0/build.gradle`
