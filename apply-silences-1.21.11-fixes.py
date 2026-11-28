@@ -32,6 +32,7 @@ for path in source.rglob("*.java"):
          "bolt.setPos(impact.getX() + 0.5, impact.getY(), impact.getZ() + 0.5);"),
         ("warden.moveTo(spot.x, spot.y, spot.z, player.getYRot(), 0.0F);",
          "warden.snapTo(spot.x, spot.y, spot.z, player.getYRot(), 0.0F);"),
+        ("SoundEvents.GENERIC_EXPLODE,", "SoundEvents.GENERIC_EXPLODE.value(),"),
         ("source -> source.hasPermission(2)", "Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)"),
     )
     for old, new in replacements:
