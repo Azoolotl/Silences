@@ -38,7 +38,7 @@ for path in source.rglob("*.java"):
     if path.name == "AbilityService.java":
         text = text.replace(
             "import net.minecraft.core.particles.ParticleTypes;",
-            "import net.minecraft.core.particles.ParticleTypes;\\nimport net.minecraft.core.particles.PowerParticleOption;",
+            "import net.minecraft.core.particles.ParticleTypes;\nimport net.minecraft.core.particles.PowerParticleOption;",
         )
         text = text.replace(
             "import net.minecraft.world.entity.monster.Warden;",
@@ -48,12 +48,12 @@ for path in source.rglob("*.java"):
             "ParticleTypes.DRAGON_BREATH,",
             "PowerParticleOption.create(ParticleTypes.DRAGON_BREATH, 1.0F),",
         )
-        text = re.sub(r"\\bSoundEvents\\.([A-Z0-9_]+)(?=,)", r"SoundEvents.\\1.value()", text)
+        text = re.sub(r"\bSoundEvents\.([A-Z0-9_]+)(?=,)", r"SoundEvents.\1.value()", text)
 
     if path.name in {"SilenceDataStore.java", "VaultStorage.java"}:
         text = text.replace(
             "import net.minecraft.server.level.ServerPlayer;",
-            "import net.minecraft.server.level.ServerLevel;\\nimport net.minecraft.server.level.ServerPlayer;",
+            "import net.minecraft.server.level.ServerLevel;\nimport net.minecraft.server.level.ServerPlayer;",
         )
 
     if text != original:
