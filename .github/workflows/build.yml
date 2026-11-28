@@ -54,6 +54,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: silences-minecraft-1.21.11
-          path: ${{ steps.project.outputs.dir }}/build/libs/*-remapped.jar
+          path: ${{ steps.project.outputs.dir }}/build/libs/silences-1.0.0.jar
           if-no-files-found: error
           retention-days: 14
